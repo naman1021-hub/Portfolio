@@ -17,7 +17,7 @@ export const personalInfo = {
         { label: 'Code Quality', value: 'Strict Type-Safe' }
     ]
 };
-export const projects = [
+const projectsInDefaultOrder = [
     {
         id: 'vayuvision',
         title: 'VayuVision',
@@ -173,6 +173,14 @@ export const projects = [
             accentColor: '#10B981'
         }
     }
+];
+
+const preferredProjectOrder = ['opticloud', 'interviewx', 'worklens'];
+export const projects = [
+    ...preferredProjectOrder
+        .map(id => projectsInDefaultOrder.find(project => project.id === id))
+        .filter(Boolean),
+    ...projectsInDefaultOrder.filter(project => !preferredProjectOrder.includes(project.id))
 ];
 export const experience = [
     {
